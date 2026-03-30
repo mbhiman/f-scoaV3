@@ -56,7 +56,7 @@ function InputField({
       <label className="text-sm font-medium text-[var(--text)]">{label}</label>
       <div className="relative">
         {icon && (
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]">
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]">
             {icon}
           </span>
         )}
@@ -68,7 +68,7 @@ function InputField({
           onChange={onChange}
           className={[
             "input-field",
-            icon ? "pl-10" : "",
+            icon ? "!pl-11" : "",
             error ? "border-red-500" : "",
           ].join(" ")}
         />

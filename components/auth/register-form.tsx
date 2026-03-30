@@ -48,7 +48,7 @@ function InputField({ label, type = "text", placeholder, maxLength, icon, value,
       <label className="text-sm font-medium text-[var(--text)]">{label}</label>
       <div className="relative">
         {icon && (
-          <span className="absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]">
+          <span className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]">
             {icon}
           </span>
         )}
@@ -58,7 +58,7 @@ function InputField({ label, type = "text", placeholder, maxLength, icon, value,
           maxLength={maxLength}
           value={value}
           onChange={onChange}
-          className={["input-field", icon ? "pl-10" : "", error ? "border-red-500" : ""].join(" ")}
+          className={["input-field", icon ? "!pl-11" : "", error ? "border-red-500" : ""].join(" ")}
         />
       </div>
       {error && <p className="text-xs text-red-500 mt-0.5">{error}</p>}
