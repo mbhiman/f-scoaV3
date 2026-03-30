@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import Image from "next/image";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 import { motion } from "framer-motion";
@@ -76,19 +77,8 @@ export default function Navbar() {
         <div className="flex items-center justify-between h-16">
           {/* ── Logo ────────────────────────────────────────────────── */}
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-[#2874F0] flex items-center justify-center shadow-md">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="white">
-                <path d="M20 7H4C2.9 7 2 7.9 2 9v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2z" />
-                <path d="M16 7V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2" />
-              </svg>
-            </div>
             <div className="flex flex-col leading-none">
-              <span className="text-sm font-bold tracking-tight text-[#2874F0] font-display">
-                Flipkart
-              </span>
-              <span className="text-[10px] font-semibold tracking-widest uppercase text-[var(--text-muted)]">
-                SCOA
-              </span>
+              <Image src="/images/logo1.png" width={150} height={150} alt=""></Image>
             </div>
           </Link>
 

@@ -7,7 +7,7 @@ export const metadata: Metadata = {
 };
 
 const stats = [
-  { value: "10,000+", label: "Trained Students" },
+  { value: "90,000+", label: "Trained Students" },
   { value: "51", label: "Cities Covered" },
   { value: "Free", label: "Certification" },
   { value: "4", label: "Courses" },
@@ -49,7 +49,7 @@ export default function HomePage() {
 
         <div className="relative z-10 text-center max-w-3xl mx-auto">
           <div className="inline-block mb-5 px-4 py-1.5 rounded-full text-xs font-semibold tracking-wider uppercase bg-[rgba(40,116,240,0.1)] text-[#2874F0]">
-            🎓 Free Certification Program — Batch 2024
+            🎓 Free Certification Program — Batch 2026
           </div>
 
           <h1 className="text-4xl md:text-6xl font-bold mb-5 leading-[1.1] font-display text-[var(--text)]">
@@ -130,7 +130,7 @@ export default function HomePage() {
             Ready to start your journey?
           </h2>
           <p className="text-white/80 mb-6">
-            Join 10,000+ students who have launched careers with Flipkart SCOA.
+            Join 200K+ students who have launched careers with Flipkart SCOA.
           </p>
           <Link
             href="/login"

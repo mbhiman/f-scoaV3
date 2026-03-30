@@ -130,7 +130,7 @@ export default function LoginPage() {
               {/* Stats strip */}
               <motion.div variants={slideUp} className="mt-6 flex items-center gap-6">
                 {[
-                  { value: "10,000+", label: "Trained Students" },
+                  { value: "90,000+", label: "Trained Students" },
                   { value: "51", label: "Cities Covered" },
                   { value: "Free", label: "Certification" },
                 ].map((stat) => (
@@ -156,16 +156,8 @@ export default function LoginPage() {
               <div className="card p-8">
                 {/* Card header */}
                 <div className="mb-6">
-                  <div className="flex items-center gap-2 mb-1">
-                    <div className="w-6 h-6 rounded bg-[#2874F0] flex items-center justify-center">
-                      <svg width="12" height="12" viewBox="0 0 24 24" fill="white">
-                        <path d="M20 7H4C2.9 7 2 7.9 2 9v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V9c0-1.1-.9-2-2-2z" />
-                        <path d="M16 7V5c0-1.1-.9-2-2-2h-4c-1.1 0-2 .9-2 2v2" />
-                      </svg>
-                    </div>
-                    <span className="text-xs font-bold tracking-widest uppercase text-[#2874F0]">
-                      Flipkart SCOA
-                    </span>
+                  <div className="flex items-center gap-2 mb-2">
+                    <Image src='/images/logo1.png' width={100} height={100} alt=""></Image>
                   </div>
                   <h2 className="text-2xl font-bold font-display text-[var(--text)]">
                     {activeTab === "login" ? "Welcome back" : "Join the program"}
