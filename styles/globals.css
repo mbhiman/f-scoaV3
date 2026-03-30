@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=Sora:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap");
+
+/* ─── Design Tokens ──────────────────────────────────────────────────────── */
+@theme {
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-display: "Sora", "DM Sans", sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", monospace;
+
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary: var(--sidebar-primary);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+}
+
+/* ─── Light Mode ─────────────────────────────────────────────────────────── */
+:root {
+  --radius: 0.625rem;
+
+  --background: #ffffff;
+  --foreground: #0a0a0a;
+  --card: #ffffff;
+  --card-foreground: #0a0a0a;
+  --popover: #ffffff;
+  --popover-foreground: #0a0a0a;
+  --primary: #f97316;
+  --primary-foreground: #ffffff;
+  --secondary: #f4f4f5;
+  --secondary-foreground: #18181b;
+  --muted: #f4f4f5;
+  --muted-foreground: #71717a;
+  --accent: #fff7ed;
+  --accent-foreground: #ea580c;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --border: #e4e4e7;
+  --input: #e4e4e7;
+  --ring: #f97316;
+  --sidebar: #fafafa;
+  --sidebar-foreground: #18181b;
+  --sidebar-border: #e4e4e7;
+  --sidebar-accent: #fff7ed;
+  --sidebar-primary: #f97316;
+  --chart-1: #f97316;
+  --chart-2: #3b82f6;
+  --chart-3: #10b981;
+  --chart-4: #8b5cf6;
+  --chart-5: #f59e0b;
+
+  /* Public section tokens */
+  --public-primary: #2874F0;
+  --public-primary-hover: #1a5fd4;
+  --public-accent: #FF6B35;
+  --bg: #F8FAFC;
+  --bg-card: #FFFFFF;
+  --bg-input: #FFFFFF;
+  --text: #0F172A;
+  --text-muted: #475569;
+  --pub-border: #E2E8F0;
+  --shadow: 0 4px 24px rgba(15, 23, 42, 0.08);
+  --shadow-lg: 0 16px 48px rgba(15, 23, 42, 0.14);
+}
+
+/* ─── Dark Mode ──────────────────────────────────────────────────────────── */
+.dark {
+  --background: #09090b;
+  --foreground: #fafafa;
+  --card: #111113;
+  --card-foreground: #fafafa;
+  --popover: #111113;
+  --popover-foreground: #fafafa;
+  --primary: #fb923c;
+  --primary-foreground: #431407;
+  --secondary: #1c1c1f;
+  --secondary-foreground: #fafafa;
+  --muted: #1c1c1f;
+  --muted-foreground: #a1a1aa;
+  --accent: #1c1917;
+  --accent-foreground: #fb923c;
+  --destructive: #7f1d1d;
+  --destructive-foreground: #fafafa;
+  --border: #27272a;
+  --input: #27272a;
+  --ring: #fb923c;
+  --sidebar: #0d0d10;
+  --sidebar-foreground: #e4e4e7;
+  --sidebar-border: #1f1f23;
+  --sidebar-accent: #1c1917;
+  --sidebar-primary: #fb923c;
+  --chart-1: #fb923c;
+  --chart-2: #60a5fa;
+  --chart-3: #34d399;
+  --chart-4: #a78bfa;
+  --chart-5: #fbbf24;
+
+  --bg: #0B1120;
+  --bg-card: #162032;
+  --bg-input: #1E293B;
+  --text: #F1F5F9;
+  --text-muted: #94A3B8;
+  --pub-border: #1E3A5F;
+  --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
+  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.4);
+}
+
+/* ─── Base ───────────────────────────────────────────────────────────────── */
+* {
+  border-color: var(--border);
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: var(--muted-foreground); }
+
+/* ─── Shared Utility Classes ─────────────────────────────────────────────── */
+@layer utilities {
+  /* Public page base */
+  .public-section {
+    background-color: var(--bg);
+    color: var(--text);
+  }
+
+  /* Flipkart blue button system (public pages) */
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.625rem;
+    font-weight: 600;
+    font-family: var(--font-sans);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    letter-spacing: 0.01em;
+  }
+
+  .btn-primary {
+    background-color: var(--public-primary);
+    color: #ffffff;
+    padding: 0.75rem 1.5rem;
+  }
+  .btn-primary:hover {
+    background-color: var(--public-primary-hover);
+    transform: translateY(-1px);
+    box-shadow: 0 8px 20px rgba(40, 116, 240, 0.35);
+  }
+  .btn-primary:active { transform: scale(0.97); }
+
+  .btn-ghost {
+    background-color: transparent;
+    color: var(--text);
+    padding: 0.625rem 1.25rem;
+    border: 1px solid var(--pub-border);
+  }
+  .btn-ghost:hover { background-color: var(--bg-input); }
+
+  /* Public card */
+  .pub-card {
+    background-color: var(--bg-card);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--pub-border);
+  }
+
+  /* Legacy alias used in step1 login page */
+  .card {
+    background-color: var(--bg-card);
+    border-radius: 1.25rem;
+    box-shadow: var(--shadow-lg);
+    border: 1px solid var(--pub-border);
+  }
+
+  /* Public input */
+  .input-field {
+    width: 100%;
+    border-radius: 0.625rem;
+    border: 1.5px solid var(--pub-border);
+    background-color: var(--bg-input);
+    padding: 0.75rem 1rem;
+    color: var(--text);
+    font-family: var(--font-sans);
+    font-size: 0.9375rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+  }
+  .input-field::placeholder { color: var(--text-muted); opacity: 0.7; }
+  .input-field:focus {
+    border-color: var(--public-primary);
+    box-shadow: 0 0 0 3px rgba(40, 116, 240, 0.15);
+  }
+  .input-field.border-red-500 { border-color: #ef4444; }
+
+  /* Student panel inputs (uses orange system) */
+  .student-input {
+    width: 100%;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1.5px solid var(--border);
+    background-color: var(--card);
+    padding: 0.65rem 0.9rem;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+  }
+  .student-input::placeholder { color: var(--muted-foreground); }
+  .student-input:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+  }
+  .student-input-error { border-color: var(--destructive); }
+
+  .student-select {
+    width: 100%;
+    border-radius: calc(var(--radius) - 2px);
+    border: 1.5px solid var(--border);
+    background-color: var(--card);
+    padding: 0.65rem 2.25rem 0.65rem 0.9rem;
+    color: var(--foreground);
+    font-family: var(--font-sans);
+    font-size: 0.9rem;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    outline: none;
+    appearance: none;
+    cursor: pointer;
+  }
+  .student-select:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--primary) 15%, transparent);
+  }
+}
